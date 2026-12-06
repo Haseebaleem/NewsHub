@@ -22,6 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // Token-only API: clients send a Sanctum bearer token in the
         // Authorization header, so we deliberately skip statefulApi()
         // which is only needed for cookie-based SPA auth.
+
+        // Behind the hosting proxy (Render): use the X-Forwarded-* headers so
+        // request()->ip() and the rate limiters see the real visitor.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (ValidationException $e, Request $request) {

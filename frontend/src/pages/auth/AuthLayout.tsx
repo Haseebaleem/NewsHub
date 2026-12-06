@@ -1,5 +1,6 @@
 import type { PropsWithChildren } from 'react';
 import { Link } from 'react-router-dom';
+import { ServerWakeNotice } from '@/components/shared/ServerWakeNotice';
 
 interface AuthLayoutProps extends PropsWithChildren {
   title: string;
@@ -52,6 +53,7 @@ export function AuthLayout({ children, title, subtitle, footer }: AuthLayoutProp
             <p className="text-sm text-muted-foreground">{subtitle}</p>
           </div>
 
+          <ServerWakeNotice />
           {children}
         </div>
 

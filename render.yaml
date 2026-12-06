@@ -1,0 +1,29 @@
+# Render Blueprint: the Laravel API as one Docker web service (FrankenPHP).
+# The React frontend is a static site on Vercel; the database is PostgreSQL (Neon).
+services:
+  - type: web
+    name: newshub-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    envVars:
+      - key: APP_KEY
+        sync: false # base64:... from `php artisan key:generate --show`
+      - key: APP_URL
+        sync: false
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false # direct (non-pooled) PostgreSQL URL
+      - key: FRONTEND_URL
+        sync: false # e.g. https://newshub-web.vercel.app
+      - key: NEWS_API_KEY
+        sync: false # GNews key, server-side only
+      - key: CACHE_STORE
+        value: database
+      - key: SESSION_DRIVER
+        value: array
+      - key: QUEUE_CONNECTION
+        value: sync
