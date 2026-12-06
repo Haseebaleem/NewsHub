@@ -24,6 +24,18 @@ The project was designed to fill a specific portfolio gap: demonstrating Laravel
 
 ---
 
+## 🎬 Live demo
+
+**https://newshub-web-beta.vercel.app**
+
+Sign in with the demo account (`demo@newshub.local` / `Demo123!`, or the "Fill demo credentials" button on the login page): it comes with preferences, bookmarks and reading history, and the feed and search show live headlines.
+
+The API runs on a free Render instance that sleeps when idle, so the first request can take up to a minute; the login page shows a notice while it wakes up.
+
+**Hosting:** React frontend on Vercel (static, SPA fallback, `VITE_API_URL`); Laravel API on Render as a Docker web service (`render.yaml`, `backend/Dockerfile` on FrankenPHP / PHP 8.3; the container start runs migrations, the idempotent demo seed and Laravel's config/route/event caches); PostgreSQL on Neon via `DB_URL`. The news provider key (`NEWS_API_KEY`) stays on the server.
+
+---
+
 ## ✨ Features
 
 ### Authentication
