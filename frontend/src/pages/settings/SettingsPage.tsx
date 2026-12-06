@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, Check, Loader2, Lock, User as UserIcon, Sliders } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -109,12 +109,15 @@ function PreferencesPanel() {
   const [categories, setCategories] = useState<Category[]>(['general', 'technology']);
   const [theme, setTheme] = useState<ThemeName>('dark');
 
-  useEffect(() => {
-    if (prefs === undefined) return;
+  // Copy the saved preferences into the form whenever a new copy arrives
+  // (adjusted during render, not in an effect).
+  const [syncedPrefs, setSyncedPrefs] = useState(prefs);
+  if (prefs !== undefined && prefs !== syncedPrefs) {
+    setSyncedPrefs(prefs);
     setCountry(prefs.default_country);
     setCategories(prefs.default_categories);
     setTheme(prefs.theme);
-  }, [prefs]);
+  }
 
   const mutation = useMutation({
     mutationFn: (payload: Partial<Preferences>) => updatePreferences(payload),

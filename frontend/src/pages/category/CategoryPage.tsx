@@ -73,7 +73,7 @@ function CategoryFeed({ category, country, onSearch, meta }: CategoryFeedProps) 
         <EmptyState
           Icon={meta.Icon}
           title={`No ${meta.label} headlines for ${country.toUpperCase()}`}
-          description={`NewsAPI returned an empty list for this country/category combo. Coverage is patchy on the free tier — try a different category or use search.`}
+          description={`The news provider returned an empty list for this country/category combo. Coverage is patchy on the free tier — try a different category or use search.`}
           action={{ label: 'Open search', onClick: onSearch }}
         />
       ) : (

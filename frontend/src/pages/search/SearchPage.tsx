@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useMemo, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { Search as SearchIcon, X, Clock } from 'lucide-react';
@@ -27,12 +27,15 @@ export function SearchPage() {
   const clearRecent = useRecentSearchesStore((s) => s.clear);
 
   // Keep input in sync with URL — supports topbar Cmd+K navigating here
-  // with a fresh ?q= while the search page is already mounted.
-  useEffect(() => {
-    const q = params.get('q') ?? '';
-    setInput(q);
-    setSubmitted(q);
-  }, [params]);
+  // with a fresh ?q= while the search page is already mounted. Adjusted
+  // during render (not in an effect) so there is no extra render pass.
+  const urlQuery = params.get('q') ?? '';
+  const [syncedQuery, setSyncedQuery] = useState(urlQuery);
+  if (urlQuery !== syncedQuery) {
+    setSyncedQuery(urlQuery);
+    setInput(urlQuery);
+    setSubmitted(urlQuery);
+  }
 
   const query = useInfiniteQuery<
     NewsResponse,
@@ -82,7 +85,7 @@ export function SearchPage() {
       <header className="mb-8">
         <h1 className="text-3xl font-semibold tracking-tight">Search</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Search across NewsAPI's full index. Free-tier results trail live news by ~24h.
+          Search across the news provider's full index. Free-tier results trail live news by ~24h.
         </p>
       </header>
 
@@ -129,7 +132,7 @@ export function SearchPage() {
         <EmptyState
           Icon={SearchIcon}
           title={`No results for "${submitted}"`}
-          description="Try broader terms — single keywords usually beat long phrases on NewsAPI."
+          description="Try broader terms — single keywords usually beat long phrases."
           action={{ label: 'Clear search', onClick: clear }}
         />
       ) : (

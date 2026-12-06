@@ -85,7 +85,7 @@ function MixedFeed({ country, categories, onBrowse }: MixedFeedProps) {
         description={
           failingCategories.length > 0
             ? "We couldn't reach the news provider for some of your categories. Try again in a moment."
-            : "NewsAPI's free tier returns thin results for some country/category combinations. Try search or adjust your preferences."
+            : "The news provider's free tier returns thin results for some country/category combinations. Try search or adjust your preferences."
         }
         action={{ label: 'Open search', onClick: onBrowse }}
       />
@@ -130,7 +130,7 @@ function CategoryFeed({ country, category }: CategoryFeedProps) {
       <EmptyState
         Icon={meta.Icon}
         title={`No ${meta.label} headlines right now`}
-        description={`NewsAPI returned no ${meta.label.toLowerCase()} stories for ${country.toUpperCase()}. Coverage is patchy on the free tier — try the search page or another category.`}
+        description={`The news provider returned no ${meta.label.toLowerCase()} stories for ${country.toUpperCase()}. Coverage is patchy on the free tier — try the search page or another category.`}
         action={{ label: 'Open search', onClick: () => navigate('/search') }}
       />
     );
