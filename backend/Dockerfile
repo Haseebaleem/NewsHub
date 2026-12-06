@@ -3,6 +3,13 @@ FROM dunglas/frankenphp:1-php8.3
 
 RUN install-php-extensions pdo_pgsql intl zip opcache pcntl
 
+# The image grants frankenphp cap_net_bind_service (ports < 1024). Hosts that run
+# containers with no-new-privileges (Render) refuse to exec it; we listen on a
+# high port, so drop the capability.
+RUN apt-get update && apt-get install -y --no-install-recommends libcap2-bin \
+ && setcap -r /usr/local/bin/frankenphp \
+ && apt-get purge -y libcap2-bin && rm -rf /var/lib/apt/lists/*
+
 ENV APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
